@@ -1,15 +1,12 @@
 This page contains the details for the REST API offered by this application.
 
-### WORK IN PROGRESS
-
-<a name="smpdoctypes"></a>
 ## API: <small>SMP query all document types of a participant</small>
 
 To retrieve all document types from a participant registered in an SMP.
 
 **HTTP method:** `GET`
 
-**URL layout:** `/smpquery/<em>SML-ID</em>/<em>participant-ID</em>[?businessCard=false&xmlSchemaValidation=true&verifySignature=true]`
+**URL layout:** `/api/smpquery/<em>SML-ID</em>/<em>participant-ID</em>[?businessCard=false&xmlSchemaValidation=true&verifySignature=true]`
 
 * `SML-ID` is the SML identifier mentioned above.
 * `participant-ID` is the URL encoded participant identifier to be queried (e.g. `iso6523-actorid-upis%3a%3a9915%3atest`)
@@ -17,9 +14,9 @@ To retrieve all document types from a participant registered in an SMP.
 * The optional query parameter `xmlSchemaValidation` can be used to turn off XML Schema validation of SMP responses
 * The optional query parameter `verifySignature` can be used to turn off signature verification of SMP responses (not recommended)
 
-**Example URL (without Business Card):** `/smpquery/digittest/iso6523-actorid-upis%3a%3a9915%3atest`
+**Example URL (without Business Card):** `/api/smpquery/digittest/iso6523-actorid-upis%3a%3a9915%3atest`
 
-**Example URL (with Business Card):** `/smpquery/digittest/iso6523-actorid-upis%3a%3a9915%3atest?businessCard=true`
+**Example URL (with Business Card):** `/api/smpquery/digittest/iso6523-actorid-upis%3a%3a9915%3atest?businessCard=true`
 
 **Note:** all SMP queries are passed through to the effective SMP server and cause load there.
 
@@ -80,7 +77,7 @@ To retrieve all endpoints of an SMP participant for a single document type. This
 
 **HTTP method:** `GET`
 
-**URL layout:** `/smpquery/<em>SML-ID</em>/<em>participant-ID</em>/<em>docType-ID</em>[?xmlSchemaValidation=true&verifySignature=true]`
+**URL layout:** `/api/smpquery/<em>SML-ID</em>/<em>participant-ID</em>/<em>docType-ID</em>[?xmlSchemaValidation=true&verifySignature=true]`
 
 * `SML-ID` is the SML identifier mentioned above.
 * `participant-ID` is the URL encoded participant identifier to be queried (e.g. `iso6523-actorid-upis%3a%3a9915%3atest`)
@@ -88,7 +85,7 @@ To retrieve all endpoints of an SMP participant for a single document type. This
 * The optional query parameter `xmlSchemaValidation` can be used to turn off XML Schema validation of SMP responses
 * The optional query parameter `verifySignature` can be used to turn off signature verification of SMP responses (not recommended)
 
-**Example URL:** `/smpquery/digittest/iso6523-actorid-upis%3a%3a9915%3atest/busdox-docid-qns%3A%3Aurn%3Aoasis%3Anames%3Aspecification%3Aubl%3Aschema%3Axsd%3AInvoice-2%3A%3AInvoice%23%23urn%3Acen.eu%3Aen16931%3A2017%23compliant%23urn%3Afdc%3Apeppol.eu%3A2017%3Apoacc%3Abilling%3A3.0%3A%3A2.1`
+**Example URL:** `/api/smpquery/digittest/iso6523-actorid-upis%3a%3a9915%3atest/busdox-docid-qns%3A%3Aurn%3Aoasis%3Anames%3Aspecification%3Aubl%3Aschema%3Axsd%3AInvoice-2%3A%3AInvoice%23%23urn%3Acen.eu%3Aen16931%3A2017%23compliant%23urn%3Afdc%3Apeppol.eu%3A2017%3Apoacc%3Abilling%3A3.0%3A%3A2.1`
 
 **Note:** all SMP queries are passed through to the effective SMP server and cause load there.
 
@@ -155,12 +152,12 @@ To retrieve the Business Card of a participant stored in an SMP.
 
 **HTTP method:** `GET`
 
-**URL layout:** `/businesscard/<em>SML-ID</em>/<em>participant-ID</em>`
+**URL layout:** `/api/businesscard/<em>SML-ID</em>/<em>participant-ID</em>`
 
 * `SML-ID` is the SML identifier mentioned above.
 * `participant-ID` is the URL encoded participant identifier to be queried (e.g. `iso6523-actorid-upis%3a%3a9915%3atest`)
 
-**Example URL:** `/businesscard/digittest/iso6523-actorid-upis%3a%3a9915%3atest`
+**Example URL:** `/api/businesscard/digittest/iso6523-actorid-upis%3a%3a9915%3atest`
 
 **Note:** the layout of the BusinessCard JSON is identical to the one used in querying all document types of a participant.
 
@@ -198,11 +195,11 @@ To retrieve the Business Card of a participant stored in an SMP.
 
 **HTTP method:** `GET`
 
-**URL layout:** `/ppidexistence/<em>SML-ID</em>/<em>participant-ID</em>`
+**URL layout:** `/api/ppidexistence/<em>SML-ID</em>/<em>participant-ID</em>`
 * `SML-ID` is the SML identifier mentioned above. Note: `autodetect` is not supported for this API.
 * `participant-ID` is the URL encoded participant identifier to be queried (e.g. `iso6523-actorid-upis%3a%3a9915%3atest`)
 
-**Example URL:** `/ppidexistence/digittest/iso6523-actorid-upis%3a%3a9915%3ahelger`
+**Example URL:** `/api/ppidexistence/digittest/iso6523-actorid-upis%3a%3a9915%3ahelger`
 
 **Example Response:**
 ```json
