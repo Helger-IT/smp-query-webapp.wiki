@@ -1,5 +1,10 @@
 This page contains the details for the REST API offered by this application.
 
+Everywhere an `SML-ID` is used, it must be one of the following values:
+* `digittest` (Peppol SMK)
+* `digitprod` (Peppol SML)
+* `autodetect` (automatic detection) - works only with selected APIs
+
 ## API: <small>SMP query all document types of a participant</small>
 
 To retrieve all document types from a participant registered in an SMP.
