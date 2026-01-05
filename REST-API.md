@@ -74,40 +74,27 @@ To retrieve all document types from a participant registered in an SMP.
 
 ## API: <small>SMP query all endpoints of a participant for a certain document type</small>
 
-<p>
-  To retrieve all endpoints of an SMP participant for a single document type.
-  This API gives you AS4 and other endpoints.<br />
-  Note: this API also supports querying for Peppol wildcard when using scheme `peppol-doctype-wildcard`.
-</p>
+To retrieve all endpoints of an SMP participant for a single document type. This API gives you AS4 and other endpoints.
 
-<div>
-  <strong>HTTP method:</strong>
-  `GET`
-</div>
-<div>
-  <strong>URL layout:</strong>
-  `/smpquery/<em>SML-ID</em>/<em>participant-ID</em>/<em>docType-ID</em>[?xmlSchemaValidation=true&amp;verifySignature=true]`
-</div>
-<div class="pl-4">
-  `SML-ID` is the SML identifier mentioned above.<br />
-  `participant-ID` is the URL encoded participant identifier to be queried (e.g. `iso6523-actorid-upis%3a%3a9915%3atest`)<br />
-  `docType-ID` is the URL encoded document type identifier to be queried (e.g. `busdox-docid-qns%3A%3Aurn%3Aoasis%3Anames%3Aspecification%3Aubl%3Aschema%3Axsd%3AInvoice-2%3A%3AInvoice%23%23urn%3Awww.cenbii.eu%3Atransaction%3Abiitrns010%3Aver2.0%3Aextended%3Aurn%3Awww.peppol.eu%3Abis%3Apeppol5a%3Aver2.0%3A%3A2.1`)<br />
-  The optional query parameter `xmlSchemaValidation` can be used to turn off XML Schema validation of SMP responses<br/>
-  The optional query parameter `verifySignature` can be used to turn off signature verification of SMP responses (not recommended)
-</div>
+**Note:** this API also supports querying for Peppol wildcard when using scheme `peppol-doctype-wildcard`.
 
-<p class="mt-2">
-  <strong>Example URL:</strong>
-  <a href="/api/smpquery/digittest/iso6523-actorid-upis%3a%3a9915%3atest/busdox-docid-qns%3A%3Aurn%3Aoasis%3Anames%3Aspecification%3Aubl%3Aschema%3Axsd%3AInvoice-2%3A%3AInvoice%23%23urn%3Acen.eu%3Aen16931%3A2017%23compliant%23urn%3Afdc%3Apeppol.eu%3A2017%3Apoacc%3Abilling%3A3.0%3A%3A2.1" target="_blank">/smpquery/digittest/iso6523-actorid-upis%3a%3a9915%3atest/busdox-docid-qns%3A%3Aurn%3Aoasis%3Anames%3Aspecification%3Aubl%3Aschema%3Axsd%3AInvoice-2%3A%3AInvoice%23%23urn%3Acen.eu%3Aen16931%3A2017%23compliant%23urn%3Afdc%3Apeppol.eu%3A2017%3Apoacc%3Abilling%3A3.0%3A%3A2.1</a>
-</p>
+**HTTP method:** `GET`
 
-<p>
-  <strong>Note:</strong> all SMP queries are passed through to the effective SMP server and cause load there.
-</p>
+**URL layout:** `/smpquery/<em>SML-ID</em>/<em>participant-ID</em>/<em>docType-ID</em>[?xmlSchemaValidation=true&verifySignature=true]`
 
-<p><strong>Example response:</strong></p>
+* `SML-ID` is the SML identifier mentioned above.
+* `participant-ID` is the URL encoded participant identifier to be queried (e.g. `iso6523-actorid-upis%3a%3a9915%3atest`)
+* `docType-ID` is the URL encoded document type identifier to be queried (e.g. `busdox-docid-qns%3A%3Aurn%3Aoasis%3Anames%3Aspecification%3Aubl%3Aschema%3Axsd%3AInvoice-2%3A%3AInvoice%23%23urn%3Awww.cenbii.eu%3Atransaction%3Abiitrns010%3Aver2.0%3Aextended%3Aurn%3Awww.peppol.eu%3Abis%3Apeppol5a%3Aver2.0%3A%3A2.1`)
+* The optional query parameter `xmlSchemaValidation` can be used to turn off XML Schema validation of SMP responses
+* The optional query parameter `verifySignature` can be used to turn off signature verification of SMP responses (not recommended)
 
-<pre>
+**Example URL:** `/smpquery/digittest/iso6523-actorid-upis%3a%3a9915%3atest/busdox-docid-qns%3A%3Aurn%3Aoasis%3Anames%3Aspecification%3Aubl%3Aschema%3Axsd%3AInvoice-2%3A%3AInvoice%23%23urn%3Acen.eu%3Aen16931%3A2017%23compliant%23urn%3Afdc%3Apeppol.eu%3A2017%3Apoacc%3Abilling%3A3.0%3A%3A2.1`
+
+**Note:** all SMP queries are passed through to the effective SMP server and cause load there.
+
+**Example response:**
+
+```json
 {
   "smptype":"peppol",
   "participantID":"iso6523-actorid-upis::9915:test",
@@ -160,43 +147,27 @@ To retrieve all document types from a participant registered in an SMP.
   "queryDateTime":"2025-10-01T14:12:06.315196818Z",
   "queryDurationMillis":86
 }
-</pre>
+```
 
-<!-- ######################## -->
-<a name="smpbusinesscard"></a>
-<h2 class="mt-2">API: <small class="text-muted">SMP query the Business Card of a participant</small></h2>
+## API: <small>SMP query the Business Card of a participant</small>
 
-<p>
-  To retrieve the Business Card of a participant stored in an SMP.
-</p>
-<div>
-  <strong>HTTP method:</strong>
-  `GET`
-</div>
-<div>
-  <strong>URL layout:</strong>
-  `/businesscard/<em>SML-ID</em>/<em>participant-ID</em>`
-</div>
-<div class="pl-4">
-  `SML-ID` is the SML identifier mentioned above.<br />
-  `participant-ID` is the URL encoded participant identifier to be queried (e.g. `iso6523-actorid-upis%3a%3a9915%3atest`)
-</div>
+To retrieve the Business Card of a participant stored in an SMP.
 
-<p class="mt-2">
-  <strong>Example URL:</strong>
-  <a href="/api/businesscard/digittest/iso6523-actorid-upis%3a%3a9915%3atest" target="_blank">/businesscard/digittest/iso6523-actorid-upis%3a%3a9915%3atest</a>
-</p>
+**HTTP method:** `GET`
 
-<p>
-  <strong>Note:</strong> the layout of the BusinessCard JSON is identical to the one used in querying all document types of a participant.
-</p>
+**URL layout:** `/businesscard/<em>SML-ID</em>/<em>participant-ID</em>`
 
-<p>
-  <strong>Note:</strong> all SMP queries are passed through to the effective SMP server and cause load there.
-</p>
+* `SML-ID` is the SML identifier mentioned above.
+* `participant-ID` is the URL encoded participant identifier to be queried (e.g. `iso6523-actorid-upis%3a%3a9915%3atest`)
 
-<p><strong>Example Response:</strong></p>
-<pre>
+**Example URL:** `/businesscard/digittest/iso6523-actorid-upis%3a%3a9915%3atest`
+
+**Note:** the layout of the BusinessCard JSON is identical to the one used in querying all document types of a participant.
+
+**Note:** all SMP queries are passed through to the effective SMP server and cause load there.
+
+**Example Response:**
+```json
 {
   "participant":{
     "scheme":"iso6523-actorid-upis",
@@ -221,32 +192,20 @@ To retrieve all document types from a participant registered in an SMP.
   "queryDateTime":"2025-10-01T14:15:44.4065939Z",
   "queryDurationMillis":580
 }
-</pre>
+```
 
-<!-- ######################## -->
-<a name="ppidexistence"></a>
-<h2 class="mt-2">API: <small class="text-muted">Check if a participant is registered in the Peppol Network</small></h2>
+## API: <small>Check if a participant is registered in the Peppol Network</small>
 
-<div>
-  <strong>HTTP method:</strong>
-  `GET`
-</div>
-<div>
-  <strong>URL layout:</strong>
-  `/ppidexistence/<em>SML-ID</em>/<em>participant-ID</em>`
-</div>
-<div class="pl-4">
-  `SML-ID` is the SML identifier mentioned above. Note: `autodetect` is not supported for this API.<br />
-  `participant-ID` is the URL encoded participant identifier to be queried (e.g. `iso6523-actorid-upis%3a%3a9915%3atest`)
-</div>
+**HTTP method:** `GET`
 
-<p class="mt-2">
-  <strong>Example URL:</strong>
-  <a href="/api/ppidexistence/digittest/iso6523-actorid-upis%3a%3a9915%3ahelger" target="_blank">/ppidexistence/digittest/iso6523-actorid-upis%3a%3a9915%3ahelger</a>
-</p>
+**URL layout:** `/ppidexistence/<em>SML-ID</em>/<em>participant-ID</em>`
+* `SML-ID` is the SML identifier mentioned above. Note: `autodetect` is not supported for this API.
+* `participant-ID` is the URL encoded participant identifier to be queried (e.g. `iso6523-actorid-upis%3a%3a9915%3atest`)
 
-<p><strong>Example Response:</strong></p>
-<pre>
+**Example URL:** `/ppidexistence/digittest/iso6523-actorid-upis%3a%3a9915%3ahelger`
+
+**Example Response:**
+```json
 {
   "participantID":"iso6523-actorid-upis::9915:helger",
   "sml":"digittest",
@@ -255,4 +214,4 @@ To retrieve all document types from a participant registered in an SMP.
   "queryDateTime":"2025-10-01T14:19:07.763821658Z",
   "queryDurationMillis":1
 }
-</pre>
+```
